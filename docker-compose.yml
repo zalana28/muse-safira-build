@@ -1,0 +1,34 @@
+services:
+db:
+image: postgres:16-alpine
+environment:
+POSTGRES_USER: safira
+POSTGRES_PASSWORD: safira-postgres-password-change-me
+POSTGRES_DB: safira_tasks
+ports:
+- "5432:5432"
+volumes:
+- pgdata:/var/lib/postgresql/data
+healthcheck:
+test: ["CMD-SHELL", "pg_isready -U safira -d safira_tasks"]
+interval: 5s
+timeout: 5s
+retries: 10
+
+app:
+build: .
+environment:
+NODE_ENV: production
+PORT: 3000
+DATABASE_URL: postgres://safira:safira-postgres-password-change-me@db:5432/safira_tasks
+JWT_SECRET: change-this-jwt-secret-in-production
+SEED_ADMIN_USERNAME: admin
+SEED_ADMIN_PASSWORD: AdminPass123
+ports:
+- "3000:3000"
+depends_on:
+db:
+condition: service_healthy
+
+volumes:
+pgdata:

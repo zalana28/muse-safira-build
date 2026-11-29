@@ -1,0 +1,24 @@
+{
+"author": "",
+"dependencies": {
+"bcryptjs": "^3.0.3",
+"express": "^5.3.0",
+"jsonwebtoken": "^9.0.3",
+"pg": "^8.23.1"
+},
+"description": "Task-management API built from scratch: JWT auth with bcrypt-hashed passwords, RBAC (admin/user) with ownership checks in the service layer, full task CRUD with search and filter, SQLite persistence by default and Postgres via DATABASE_URL.",
+"engines": {
+"node": ">=22"
+},
+"keywords": [],
+"license": "ISC",
+"main": "src/server.js",
+"name": "safira-tasks",
+"scripts": {
+"dev": "node --watch src/server.js",
+"start": "node src/server.js",
+"test": "node --test tests/app.test.js"
+},
+"type": "commonjs",
+"version": "1.0.0"
+}
